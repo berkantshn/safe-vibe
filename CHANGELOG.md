@@ -1,0 +1,9 @@
+# Changelog
+
+Bu proje [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) formatını takip eder.
+
+## [Unreleased]
+
+### Eklenenler
+- İlk sürüm: `/safe-vibe:upload`, `/safe-vibe:continue` ve `/safe-vibe:check` komutları; üçü de yalnızca kullanıcı yazınca çalışır. Upload, merge etmeden ve GitHub'daki branch'i silmeden önce soruyor, git kimliğine dokunmuyor, genel CLAUDE.md'yi değiştirmiyor.
+- gitleaks secret taraması git pre-commit hook'u olarak her commit'te çalışıyor. Betik projenin hook klasörüne kopyalandığı için eklenti güncellense veya kaldırılsa da hook çalışmaya devam ediyor; safe-vibe-coding-kit ve claude-config hook'ları tanınıyor, bozuk olanı yalnızca onayla değiştiriliyor.
