@@ -2,6 +2,17 @@
 
 ### [2026-12-17 - DESKTOP-RONHK6V]
 - **Yapılanlar & Kararlar:**
+  - CHANGELOG'daki `[Unreleased]` içeriği `[1.0.0] - 2026-12-17` başlığı altına taşındı; `[Unreleased]` bilerek boş bırakıldı (bu commit'in kendisi sürüm hazırlığı, yeni bir özellik değil).
+  - Bu PR, upload komutunun merge sorusunu gerçek bir repoda görmek için de bir deneme: `/safe-vibe:upload` main'e doğrudan commit atmadı, `docs/release-v1.0.0` branch'i açıp PR üzerinden ilerledi.
+  - 48 test `python -m unittest` ile çalıştırıldı, hepsi geçti. Projede lint/format aracı yok.
+- **Son Commit:** 04d850c docs: add progress notes
+- **Aktif Branch:** docs/release-v1.0.0
+- **Sıradaki İlk İş (Next Action):** PR merge edildikten sonra `v1.0.0` etiketini at ve push et. Sonra acvnace başvuru metni (göndermeden önce kullanıcıya gösterilir) ve Anthropic dizini başvurusu.
+- **Bilinen Sorunlar / Dikkat Edilmesi Gerekenler:**
+  - Bir önceki bölümdeki ertelenen küçük konular hâlâ geçerli.
+
+### [2026-12-17 - DESKTOP-RONHK6V]
+- **Yapılanlar & Kararlar:**
   - Neden: acvnace/awesome-vibe-coding-resources #465 kiti reddetti (genel CLAUDE.md'ye yazıyor, otomatik merge/silme izni veriyor, yerel kimliği siliyor). Karar: kit "tam sürüm" olarak kalır, safe-vibe onun "hafif sürümü" olan bir Claude Code eklentisi olur. Tasarım ve plan GithubProfileAch reposunda (`docs/superpowers/specs|plans/2026-12-17-safe-vibe-eklenti*`).
   - Üç komut (`/safe-vibe:upload`, `continue`, `check`), hepsi `disable-model-invocation: true` ile yalnızca kullanıcı yazınca çalışır. Upload merge ve GitHub'daki branch'i silmeden önce sorar, git kimliğine dokunmaz; komutlar genel kurallardan yalnızca daha sıkı olduğu yerde öncelikli.
   - Dil kararı: eklentinin gösterdiği her şey İngilizce, Claude kullanıcının dilinde cevap verir. Repo'nun README'si iki dilli, kod yorumları ve bu notlar Türkçe.
