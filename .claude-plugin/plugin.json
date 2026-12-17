@@ -1,7 +1,8 @@
 {
   "name": "safe-vibe",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "For Claude Code only. Three slash commands for people who are not developers: upload a project to GitHub (later changes go through a pull request), resume where you left off, and check your setup. Upload installs a gitleaks pre-commit hook that scans every commit in the project. Asks before merging or deleting branches; never changes your global CLAUDE.md. Made By FALCREB.",
+  "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "Berkant Şahin (FALCREB)",
     "url": "https://github.com/berkantshn"

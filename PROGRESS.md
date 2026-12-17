@@ -1,5 +1,16 @@
 # İlerleme Notları
 
+### [2026-12-17 - DESKTOP-RONHK6V] (v1.0.2)
+- **Yapılanlar & Kararlar:**
+  - Anthropic dizini portalının doğrulaması üç bulgu verdi: (1) ENGEL: betik içeren eklentiler yalnızca doğrulanmış kuruluşlardan kabul ediliyor (`scripts/secret_scan.py`); (2) "kullanıcının bilgisayarındaki bir kimlik bilgisini kullanabilir" → reddedilecek (muhtemelen `gh` girişi); (3) UYARI: ikon yok.
+  - Karar (kullanıcı): falcreb.com alan adıyla "Request verified" istenecek, (2) için itiraz edilecek, betiksiz yeniden yazım yapılmayacak. İkon: üç taslaktan B (kalkan + git dalı, FALCREB sitesinin mor/camgöbeği renkleri) seçildi; `.claude-plugin/icon.png` (1024×1024) ve `plugin.json` `icon` alanı eklendi, sürüm 1.0.2 (branch `feat/plugin-icon`).
+- **Son Commit:** aee704d Merge pull request #2 from berkantshn/docs/claude-code-only
+- **Aktif Branch:** main
+- **Sıradaki İlk İş (Next Action):** Kullanıcı portalda Re-validate yapıp ikon uyarısının kalktığını görecek, sonra Submissions → Help and appeals → Request verified (falcreb.com). Doğrulama gelince gönder ve kimlik bilgisi bulgusuna itiraz et.
+- **Bilinen Sorunlar / Dikkat Edilmesi Gerekenler:**
+  - Yerel `claude plugin validate` (2.1.247) `icon` alanını tanımıyor, "zararsız" diye uyarıyor; asıl kontrol dizin portalında.
+  - Dizin ikonu yalnızca ilk kayıtta alıyor: eklenti taslağı ikon olmadan kaydedilmemeli.
+
 ### [2026-12-17 - DESKTOP-RONHK6V] (v1.0.1)
 - **Yapılanlar & Kararlar:**
   - v1.0.0 etiketlendi ve acvnace/awesome-vibe-coding-resources'a başvuruldu (PR #473; listenin otomatik kontrolü ilk katkı olduğu için bakımcı onayı bekliyor).

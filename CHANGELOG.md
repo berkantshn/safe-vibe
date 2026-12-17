@@ -4,6 +4,11 @@ Bu proje [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) formatını ta
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-17
+
+### Eklenenler
+- Eklentiye ikon eklendi (`.claude-plugin/icon.png`: mordan camgöbeğine renk geçişli kalkan içinde git dalı). Anthropic eklenti dizini, ikonu yalnızca eklenti ilk kez kaydedilirken alıyor.
+
 ## [1.0.1] - 2026-12-17
 
 ### Değişenler
