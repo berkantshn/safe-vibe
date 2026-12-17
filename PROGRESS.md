@@ -1,9 +1,18 @@
 # İlerleme Notları
 
+### [2026-12-17 - DESKTOP-RONHK6V] (ikon yolu)
+- **Yapılanlar & Kararlar:**
+  - Dizin portalı "Image or font file that the plugin's code could run" bulgusu verdi: CHANGELOG ve PROGRESS ikonun tam dosya yolunu yazıyordu, portal metinde adı geçen resmi "kod olarak çalıştırılabilir" sayıyor. Notlardaki yol kaldırıldı (branch `docs/icon-path-mentions`). Karar: yalnızca not değişikliği olduğu için sürüm artırılmadı.
+- **Son Commit:** 5292346 Merge pull request #3 from berkantshn/feat/plugin-icon
+- **Aktif Branch:** main
+- **Sıradaki İlk İş (Next Action):** Portalda Re-validate: bu bulgu kalkmalı. Doğrulanmış kuruluş talebi (falcreb.com; DNS cPanel'de, GüzelHosting).
+- **Bilinen Sorunlar / Dikkat Edilmesi Gerekenler:**
+  - Repo metinlerinde ikonun tam dosya yolunu yazma (yalnızca `plugin.json`'da durmalı).
+
 ### [2026-12-17 - DESKTOP-RONHK6V] (v1.0.2)
 - **Yapılanlar & Kararlar:**
   - Anthropic dizini portalının doğrulaması üç bulgu verdi: (1) ENGEL: betik içeren eklentiler yalnızca doğrulanmış kuruluşlardan kabul ediliyor (`scripts/secret_scan.py`); (2) "kullanıcının bilgisayarındaki bir kimlik bilgisini kullanabilir" → reddedilecek (muhtemelen `gh` girişi); (3) UYARI: ikon yok.
-  - Karar (kullanıcı): falcreb.com alan adıyla "Request verified" istenecek, (2) için itiraz edilecek, betiksiz yeniden yazım yapılmayacak. İkon: üç taslaktan B (kalkan + git dalı, FALCREB sitesinin mor/camgöbeği renkleri) seçildi; `.claude-plugin/icon.png` (1024×1024) ve `plugin.json` `icon` alanı eklendi, sürüm 1.0.2 (branch `feat/plugin-icon`).
+  - Karar (kullanıcı): falcreb.com alan adıyla "Request verified" istenecek, (2) için itiraz edilecek, betiksiz yeniden yazım yapılmayacak. İkon: üç taslaktan B (kalkan + git dalı, FALCREB sitesinin mor/camgöbeği renkleri) seçildi; ikon dosyası (1024×1024, `.claude-plugin` klasöründe) ve `plugin.json` `icon` alanı eklendi, sürüm 1.0.2 (branch `feat/plugin-icon`).
 - **Son Commit:** aee704d Merge pull request #2 from berkantshn/docs/claude-code-only
 - **Aktif Branch:** main
 - **Sıradaki İlk İş (Next Action):** Kullanıcı portalda Re-validate yapıp ikon uyarısının kalktığını görecek, sonra Submissions → Help and appeals → Request verified (falcreb.com). Doğrulama gelince gönder ve kimlik bilgisi bulgusuna itiraz et.
