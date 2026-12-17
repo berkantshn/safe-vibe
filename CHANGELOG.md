@@ -4,6 +4,11 @@ Bu proje [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) formatını ta
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-17
+
+### Değişenler
+- README'nin başına (İngilizce ve Türkçe) ve eklenti açıklamasına eklentinin yalnızca Claude Code içinde çalıştığı yazıldı: bilgisayardaki git, GitHub CLI ve Python'u kullandığı için claude.ai web, mobil uygulamalar ve Cowork'te çalışmaz. Anthropic eklenti dizinindeki kullanıcıyı ve inceleyiciyi yanıltmaması için.
+
 ## [1.0.0] - 2026-12-17
 
 ### Eklenenler

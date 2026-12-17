@@ -1,5 +1,16 @@
 # İlerleme Notları
 
+### [2026-12-17 - DESKTOP-RONHK6V] (v1.0.1)
+- **Yapılanlar & Kararlar:**
+  - v1.0.0 etiketlendi ve acvnace/awesome-vibe-coding-resources'a başvuruldu (PR #473; listenin otomatik kontrolü ilk katkı olduğu için bakımcı onayı bekliyor).
+  - Anthropic eklenti dizini başvurusu öncesi: README'nin başına (EN + TR) ve `plugin.json` açıklamasına "yalnızca Claude Code içindir" notu eklendi; sürüm 1.0.1 (branch `docs/claude-code-only`). Sebep: dizin claude.ai web, mobil ve Cowork ile ortak, ama eklenti bilgisayardaki git/gh/Python'a ihtiyaç duyuyor.
+- **Son Commit:** ea01e31 Merge pull request #1 from berkantshn/docs/release-v1.0.0
+- **Aktif Branch:** main
+- **Sıradaki İlk İş (Next Action):** Kullanıcı Anthropic dizinine claude.ai/directory/manage üzerinden başvuracak (kaynak `berkantshn/safe-vibe`, etiket v1.0.1). Python betiğinin gitleaks indirmesi otomatik taramada "held for a reviewer" çıkarabilir; README'de açıkça yazıyor. acvnace PR #473'ü takip et.
+- **Bilinen Sorunlar / Dikkat Edilmesi Gerekenler:**
+  - Önceki bölümlerdeki ertelenen küçük konular hâlâ geçerli.
+  - Dizin her yeni sürümde `plugin.json` `version` artırılmasını istiyor.
+
 ### [2026-12-17 - DESKTOP-RONHK6V]
 - **Yapılanlar & Kararlar:**
   - CHANGELOG'daki `[Unreleased]` içeriği `[1.0.0] - 2026-12-17` başlığı altına taşındı; `[Unreleased]` bilerek boş bırakıldı (bu commit'in kendisi sürüm hazırlığı, yeni bir özellik değil).

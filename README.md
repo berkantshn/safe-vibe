@@ -2,6 +2,8 @@
 
 A [Claude Code](https://claude.com/claude-code) plugin for people who build real projects without being software developers. Three commands put your project on GitHub the safe way: after the first upload every change goes through a pull request, `/safe-vibe:upload` installs a [gitleaks](https://github.com/gitleaks/gitleaks) secret scan as a git pre-commit hook so git scans every commit in that project, and Claude asks before it merges anything.
 
+**For Claude Code only.** safe-vibe runs git, the GitHub CLI and Python on your own computer, so it does not work in claude.ai on the web, in the mobile apps or in Cowork.
+
 **Türkçe açıklama aşağıda.** Made By FALCREB.
 
 ## Install
@@ -101,6 +103,8 @@ MIT. Made By FALCREB.
 ## Türkçe
 
 [Claude Code](https://claude.com/claude-code) ile yazılımcı olmadan gerçek projeler geliştirenler için bir eklenti. Üç komut projeni GitHub'a güvenli şekilde taşır: ilk yüklemeden sonra her değişiklik bir pull request (PR: değişikliğin ana projeye eklenmeden önce incelenen hali) üzerinden girer, `/safe-vibe:upload` projeye [gitleaks](https://github.com/gitleaks/gitleaks) secret taramasını git pre-commit hook'u olarak kurar ve git o projedeki her commit'i tarar; Claude bir şeyi merge etmeden (ana projeye işlemeden) önce sorar.
+
+**Yalnızca Claude Code içindir.** safe-vibe senin bilgisayarındaki git, GitHub CLI ve Python'u kullanır; bu yüzden claude.ai web sürümünde, mobil uygulamalarda ve Cowork'te çalışmaz.
 
 ### Kurulum
 
