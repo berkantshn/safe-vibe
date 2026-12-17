@@ -303,6 +303,34 @@ class HookKurulumu(unittest.TestCase):
         self.assertTrue(self.hook_dosyasi().exists())
         self.assertEqual(komut("--uninstall-hook", str(self.repo)), 1)
 
+    def test_kopya_silinmisse_commit_anlasilir_mesajla_durur(self):
+        secret_scan.hook_kur(self.repo, self.betik)
+        self.kopya().unlink()
+        dosya = self.repo / "k.txt"
+        dosya.write_text("x\n")
+        git(self.repo, "add", dosya.name)
+        sonuc = git(self.repo, "commit", "-q", "-m", "x")
+        self.assertNotEqual(sonuc.returncode, 0)
+        self.assertIn(f"{secret_scan.KOPYA_ADI} is missing", sonuc.stderr)
+
+    def test_bosluklu_proje_yolunda_commit(self):
+        repo = self.kok / "Claude Code" / "My Repo"
+        repo.mkdir(parents=True)
+        git(repo, "init", "-q")
+        secret_scan.hook_kur(repo, self.betik)
+        self.assertEqual(self.commit_dene(repo), 0)
+        (self.kok / "tarayici" / "sonuc.txt").write_text("1")
+        self.assertNotEqual(self.commit_dene(repo), 0)
+
+    def test_worktreeden_commit_hooku_calistirir(self):
+        self.assertEqual(self.commit_dene(), 0)
+        wt = self.kok / "W T"
+        git(self.repo, "worktree", "add", "-q", "-b", "wt-dal", str(wt))
+        secret_scan.hook_kur(wt, self.betik)
+        self.assertEqual(self.commit_dene(wt), 0)
+        (self.kok / "tarayici" / "sonuc.txt").write_text("1")
+        self.assertNotEqual(self.commit_dene(wt), 0)
+
     def test_kopyanin_kendisiyle_kaldirma(self):
         # README'deki yol: eklentinin yeri bilinmese de hook klasöründeki kopya ile kaldırılabilir
         komut("--install-hook", str(self.repo))
