@@ -1,5 +1,14 @@
 # İlerleme Notları
 
+### [2026-12-17 - DESKTOP-RONHK6V] (test ortamı)
+- **Yapılanlar & Kararlar:**
+  - Dizin portalının "May use a credential from the user's machine" bulgusunun nedeni: test dosyası ortam değişkenlerinin tamamını kopyalıyordu (`os.environ`), betik de internetten gitleaks indiriyor; portal ikisini birlikte "kimlik bilgisi dışarı çıkabilir" sayıyor. Test artık yalnızca PATH ve (Windows'ta) SYSTEMROOT veriyor (branch `test/minimal-env`). Sürüm artırılmadı: eklentinin davranışı değişmedi.
+- **Son Commit:** 7184c8e Merge pull request #4 from berkantshn/docs/icon-path-mentions
+- **Aktif Branch:** main
+- **Sıradaki İlk İş (Next Action):** Portalda Re-validate: kimlik bilgisi bulgusu kalkmalı. Doğrulanmış kuruluş için hangi alan adı ve kimlikle başvurulacağına kullanıcı karar verecek (portal "yasal ad ve web sitesi alan adıyla eşleşmeli" diyor).
+- **Bilinen Sorunlar / Dikkat Edilmesi Gerekenler:**
+  - Testlerde `os.environ`'u bütün olarak kopyalama; gereken değişkenleri tek tek ver.
+
 ### [2026-12-17 - DESKTOP-RONHK6V] (ikon yolu)
 - **Yapılanlar & Kararlar:**
   - Dizin portalı "Image or font file that the plugin's code could run" bulgusu verdi: CHANGELOG ve PROGRESS ikonun tam dosya yolunu yazıyordu, portal metinde adı geçen resmi "kod olarak çalıştırılabilir" sayıyor. Notlardaki yol kaldırıldı (branch `docs/icon-path-mentions`). Karar: yalnızca not değişikliği olduğu için sürüm artırılmadı.

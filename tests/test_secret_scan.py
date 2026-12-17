@@ -367,7 +367,11 @@ class HookKurulumu(unittest.TestCase):
         dosya = self.repo / "p.txt"
         dosya.write_text("x\n")
         git(self.repo, "add", dosya.name)
-        sonuc = git(self.repo, "commit", "-q", "-m", "x", env=dict(os.environ, PATH=klasor))
+        # Ortamın tamamı kopyalanmaz: yalnızca PATH ve Windows'ta git'in ihtiyaç duyduğu sistem klasörü verilir
+        ortam = {"PATH": klasor}
+        if os.name == "nt":
+            ortam["SYSTEMROOT"] = os.getenv("SYSTEMROOT", r"C:\Windows")
+        sonuc = git(self.repo, "commit", "-q", "-m", "x", env=ortam)
         self.assertNotEqual(sonuc.returncode, 0)
         self.assertIn("Python 3.9+ not found", sonuc.stderr)
 
