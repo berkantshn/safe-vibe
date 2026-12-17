@@ -125,7 +125,7 @@ def hook_metni() -> str:
         f"{HOOK_ISARETI}\n"
         "# Installed by safe-vibe (secret_scan.py --install-hook). Runs the gitleaks secret\n"
         "# scan before every commit; a finding or a failed scan stops the commit.\n"
-        "# Remove with: python <plugin>/scripts/secret_scan.py --uninstall-hook .\n"
+        f"# Remove with: python .git/hooks/{KOPYA_ADI} --uninstall-hook .\n"
         f"kopya=\"$(dirname \"$0\")/{KOPYA_ADI}\"\n"
         "for py in python3 python; do\n"
         "  if command -v \"$py\" >/dev/null 2>&1 && "

@@ -303,6 +303,18 @@ class HookKurulumu(unittest.TestCase):
         self.assertTrue(self.hook_dosyasi().exists())
         self.assertEqual(komut("--uninstall-hook", str(self.repo)), 1)
 
+    def test_kopyanin_kendisiyle_kaldirma(self):
+        # README'deki yol: eklentinin yeri bilinmese de hook klasöründeki kopya ile kaldırılabilir
+        komut("--install-hook", str(self.repo))
+        sonuc = subprocess.run([sys.executable, str(self.kopya()), "--uninstall-hook", str(self.repo)],
+                               capture_output=True, text=True)
+        self.assertEqual(sonuc.returncode, 0, sonuc.stdout + sonuc.stderr)
+        self.assertFalse(self.hook_dosyasi().exists())
+        self.assertFalse(self.kopya().exists())
+
+    def test_hook_metni_kaldirma_yolunu_gosterir(self):
+        self.assertIn(f".git/hooks/{secret_scan.KOPYA_ADI} --uninstall-hook", secret_scan.hook_metni())
+
     def test_kaldirma_komutu(self):
         komut("--install-hook", str(self.repo))
         self.assertEqual(komut("--uninstall-hook", str(self.repo)), 0)
