@@ -1,0 +1,16 @@
+# İlerleme Notları
+
+### [2026-12-17 - DESKTOP-RONHK6V]
+- **Yapılanlar & Kararlar:**
+  - Neden: acvnace/awesome-vibe-coding-resources #465 kiti reddetti (genel CLAUDE.md'ye yazıyor, otomatik merge/silme izni veriyor, yerel kimliği siliyor). Karar: kit "tam sürüm" olarak kalır, safe-vibe onun "hafif sürümü" olan bir Claude Code eklentisi olur. Tasarım ve plan GithubProfileAch reposunda (`docs/superpowers/specs|plans/2026-12-17-safe-vibe-eklenti*`).
+  - Üç komut (`/safe-vibe:upload`, `continue`, `check`), hepsi `disable-model-invocation: true` ile yalnızca kullanıcı yazınca çalışır. Upload merge ve GitHub'daki branch'i silmeden önce sorar, git kimliğine dokunmaz; komutlar genel kurallardan yalnızca daha sıkı olduğu yerde öncelikli.
+  - Dil kararı: eklentinin gösterdiği her şey İngilizce, Claude kullanıcının dilinde cevap verir. Repo'nun README'si iki dilli, kod yorumları ve bu notlar Türkçe.
+  - Tarama betiği kitin v1.3.0 betiğinden türetildi. Hook, betiği projenin hook klasörüne kopyalar (eklenti güncellense/kaldırılsa da çalışır). Kitin ve claude-config'in hook'larını tanır, bozuk olanı yalnızca `--replace-broken` ile değiştirir; `--uninstall-hook` sadece kendi dosyalarını siler.
+  - Doğrulama: 48 test; `claude plugin validate`; yerel katalogla kurulum denemesi (check/continue salt-okunur, sahte token'lı commit durdu, eklenti kaldırılınca hook çalışmaya devam etti); bağımsız inceleme ("with fixes", kritik yok, önemli bulgular düzeltildi).
+- **Son Commit:** 8a6b5de docs: state exactly what the scan covers and what the plugin changes
+- **Aktif Branch:** main
+- **Sıradaki İlk İş (Next Action):** GitHub'dan kurulum denemesi, upload'un merge sorusunu gerçek repoda görmek (v1.0.0 CHANGELOG PR'ı), v1.0.0 etiketi. Sonra acvnace başvuru metni (göndermeden önce kullanıcıya gösterilir) ve Anthropic dizini başvurusu.
+- **Bilinen Sorunlar / Dikkat Edilmesi Gerekenler:**
+  - Ertelenen küçük konular: core.hooksPath varken `--uninstall-hook` "kaldırılacak bir şey yok" diyor ama .git/hooks'taki kopya kalıyor; `--replace-broken` sonrası mesaj "updated" diyor; README'deki kaldırma komutu worktree/alt modül içinde çalışmaz; sadece merge için upload'u tekrar çalıştırmak ek PROGRESS commit'i ekler; `git init` master oluşturabilir; işaret satırı dosyanın herhangi bir yerinde aranıyor.
+  - `scripts/secret_scan.py` kitteki betikle büyük ölçüde aynı; bir düzeltme iki repoda da yapılmalı (ileride kitin bu eklentinin üstüne kurulması değerlendirilecek).
+  - Repo public: bu dosyaya secret veya kişisel bilgi yazma.
