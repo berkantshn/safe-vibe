@@ -1,7 +1,7 @@
 {
   "name": "safe-vibe",
   "version": "1.0.0",
-  "description": "Three slash commands for people who are not developers: upload a project to GitHub through a pull request, resume where you left off, and check your setup. A gitleaks secret scan runs as a git pre-commit hook on every commit. Asks before merging or deleting branches; never changes your global CLAUDE.md. Made By FALCREB.",
+  "description": "Three slash commands for people who are not developers: upload a project to GitHub (later changes go through a pull request), resume where you left off, and check your setup. Upload installs a gitleaks pre-commit hook that scans every commit in the project. Asks before merging or deleting branches; never changes your global CLAUDE.md. Made By FALCREB.",
   "author": {
     "name": "Berkant Şahin (FALCREB)",
     "url": "https://github.com/berkantshn"
@@ -9,5 +9,14 @@
   "homepage": "https://github.com/berkantshn/safe-vibe",
   "repository": "https://github.com/berkantshn/safe-vibe",
   "license": "MIT",
-  "keywords": ["git", "github", "secrets", "gitleaks", "pre-commit", "beginners", "vibe-coding", "pull-request"]
+  "keywords": [
+    "git",
+    "github",
+    "secrets",
+    "gitleaks",
+    "pre-commit",
+    "beginners",
+    "vibe-coding",
+    "pull-request"
+  ]
 }

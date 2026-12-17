@@ -37,8 +37,8 @@ If `origin` points to an unexpected repository, STOP. Do not change it; explain 
 ## Commit step (used in both modes)
 1. Right before every commit, make sure the secret scan hook is in place: `SCAN --install-hook .` Hooks belong to one computer and one clone and are never pushed, so check every time; running it again is safe.
    - Exit 0: the scan runs as the hook during `git commit` (or another safe-vibe-family hook already scans). Do not run it separately.
-   - Exit 1 and the message says a safe-vibe-coding-kit or claude-config hook is broken: ask "This project has a broken secret-scan hook from <tool>. Replace it with the safe-vibe hook?" Only after yes: `SCAN --install-hook --replace-broken .`. If no: scan by hand (next line).
-   - Exit 1 for another pre-commit hook or a hook folder such as husky: change nothing and tell the user. Exit 1 or 2 for any other reason: with files staged, run `SCAN .` by hand.
+   - Exit 1 and the message says a safe-vibe-coding-kit or claude-config hook is broken: ask "This project has a broken secret-scan hook from <tool>. Replace it with the safe-vibe hook?" Only after yes: `SCAN --install-hook --replace-broken .`. If no: explain that the broken hook makes every commit fail until it is replaced or `.git/hooks/pre-commit` is removed, do not commit, and stop.
+   - Exit 1 for another pre-commit hook or a hook folder such as husky: change nothing and tell the user, then with files staged run `SCAN .` by hand before every commit of this command. Exit 1 or 2 for any other reason: with files staged, run `SCAN .` by hand.
 2. If the hook stops the commit, or the manual scan exits 1 or 2: do not commit; stop and review with the user. Never print a secret value. A finding with a commit hash is already in git history: follow "If a secret was committed" in rules.md.
 3. Never skip the hook: no `--no-verify`, no `-n`, no `-c core.hooksPath=...`, even with approval.
 4. Write a conventional commit message in English from the staged diff. Show only the message, not the diff.
@@ -47,11 +47,11 @@ If `origin` points to an unexpected repository, STOP. Do not change it; explain 
 1. `git init`, unless `.git` already exists.
 2. Look for secrets in the files, `git status` and `git diff --cached`. Move a real secret to `.env` (with `.env.example`). If unsure (test fixture, example value), change nothing; tell the user what and where.
 3. `.gitignore`: keep existing rules; add what is missing from the base list in templates.md. If a `.env.*` file (other than `.env.example`) was already committed, adding it to `.gitignore` is not enough; tell the user.
-4. Add `.gitattributes` with `* text=auto eol=lf`.
+4. `.gitattributes`: if missing, create it with `* text=auto eol=lf`. If it exists, keep its rules (it may hold Git LFS rules) and add `* text=auto eol=lf` only if no line sets it.
 5. Warn about staged files over 50 MB; do not commit them without approval.
-6. Create `README.md`: purpose, setup, run commands, technologies.
-7. Create `PROGRESS.md` from the template in templates.md, with "first upload, no commit".
-8. Create `CHANGELOG.md` from templates.md.
+6. `README.md`: if missing, create it (purpose, setup, run commands, technologies). If it exists, keep it; only add missing parts.
+7. `PROGRESS.md`: if missing, create it from the template in templates.md, with "first upload, no commit". If it exists, add a new section on top.
+8. `CHANGELOG.md`: if missing, create it from templates.md. If it exists, add to `[Unreleased]`.
 9. Detect the package manager; keep an existing one; use pnpm only for a new JS/Node project without one.
 10. Run tests and lint if present. If tests fail, stop. If there are none, say so and continue.
 11. Commit (commit step above). This first commit goes directly to main; there is no pull request yet.

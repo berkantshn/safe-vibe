@@ -11,7 +11,7 @@
     {
       "name": "safe-vibe",
       "source": "./",
-      "description": "Upload to GitHub through a pull request, resume work, check your setup; a gitleaks pre-commit hook scans every commit. Asks before merging. Made By FALCREB."
+      "description": "Upload to GitHub (later changes through pull requests), resume work, check your setup. Upload installs a gitleaks pre-commit hook that scans every commit. Asks before merging. Made By FALCREB."
     }
   ]
 }

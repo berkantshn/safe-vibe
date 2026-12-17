@@ -1,6 +1,6 @@
 # safe-vibe
 
-A [Claude Code](https://claude.com/claude-code) plugin for people who build real projects without being software developers. Three commands put your project on GitHub the safe way: every change goes through a pull request, a [gitleaks](https://github.com/gitleaks/gitleaks) secret scan runs as a git pre-commit hook on every commit, and Claude asks before it merges anything.
+A [Claude Code](https://claude.com/claude-code) plugin for people who build real projects without being software developers. Three commands put your project on GitHub the safe way: after the first upload every change goes through a pull request, `/safe-vibe:upload` installs a [gitleaks](https://github.com/gitleaks/gitleaks) secret scan as a git pre-commit hook so git scans every commit in that project, and Claude asks before it merges anything.
 
 **Türkçe açıklama aşağıda.** Made By FALCREB.
 
@@ -29,12 +29,18 @@ Claude answers in the language you write in.
 
 ## How the secret scan is enforced
 
-- Before every commit, `/safe-vibe:upload` installs (or updates) a git **pre-commit hook** in the project. From then on git itself runs the gitleaks scan before every commit, whoever makes it: Claude, your editor's commit button, or you. A finding, or a scan that cannot run, stops the commit.
+- Before every commit, `/safe-vibe:upload` installs (or updates) a git **pre-commit hook** in the project. After the first `/safe-vibe:upload` in a project, git itself runs the gitleaks scan before every commit there, whoever makes it: Claude, your editor's commit button, or you. A finding, or a scan that cannot run, stops the commit.
 - The hook uses a copy of the scan script inside the project's `.git/hooks` folder, so it keeps working when the plugin is updated, disabled or removed.
 - gitleaks is downloaded once at a pinned version (8.30.1) and checked against its official checksum. Findings are masked; secret values are never printed.
-- If the project already has another pre-commit hook or its own hook folder (husky, for example), nothing is changed and the scan runs by hand before each commit instead.
+- If the project already has another pre-commit hook or its own hook folder (husky, for example), nothing is changed: `/safe-vibe:upload` then scans by hand before its own commits, and commits you make elsewhere are not scanned.
 - Hooks are not pushed to GitHub. On another computer or a fresh clone, the next `/safe-vibe:upload` installs the hook again.
 - Confirmed false positives go in the project's `.gitleaksignore` file.
+
+## What it changes
+
+- **In the project:** `.git/hooks/pre-commit` and `.git/hooks/safe-vibe-secret-scan.py` (the hook), plus `README.md`, `PROGRESS.md`, `CHANGELOG.md`, `.gitignore` and `.gitattributes` when missing (existing files are kept and only extended).
+- **On GitHub, on the first upload:** creates a private repository, adds a short description and topics, turns on Dependabot security alerts, and adds a "Protect default branch" ruleset. The ruleset blocks direct pushes, force pushes and deletion of the default branch for every tool, so changes enter through pull requests; zero approvals are required, so you can merge your own.
+- **On your computer:** downloads gitleaks once into `~/.claude/tools/gitleaks-8.30.1` (shared with safe-vibe-coding-kit).
 
 ## What it does not do
 
@@ -94,7 +100,7 @@ MIT. Made By FALCREB.
 
 ## Türkçe
 
-[Claude Code](https://claude.com/claude-code) ile yazılımcı olmadan gerçek projeler geliştirenler için bir eklenti. Üç komut projeni GitHub'a güvenli şekilde taşır: her değişiklik bir pull request (PR: değişikliğin ana projeye eklenmeden önce incelenen hali) üzerinden girer, her commit'te [gitleaks](https://github.com/gitleaks/gitleaks) secret taraması git pre-commit hook'u olarak çalışır ve Claude bir şeyi merge etmeden (ana projeye işlemeden) önce sorar.
+[Claude Code](https://claude.com/claude-code) ile yazılımcı olmadan gerçek projeler geliştirenler için bir eklenti. Üç komut projeni GitHub'a güvenli şekilde taşır: ilk yüklemeden sonra her değişiklik bir pull request (PR: değişikliğin ana projeye eklenmeden önce incelenen hali) üzerinden girer, `/safe-vibe:upload` projeye [gitleaks](https://github.com/gitleaks/gitleaks) secret taramasını git pre-commit hook'u olarak kurar ve git o projedeki her commit'i tarar; Claude bir şeyi merge etmeden (ana projeye işlemeden) önce sorar.
 
 ### Kurulum
 
@@ -119,10 +125,16 @@ Sonra bilgisayarının hazır olup olmadığını görmek için bir kez `/safe-v
 
 ### Secret taraması nasıl zorlanıyor
 
-- `/safe-vibe:upload` her commit'ten önce projeye bir git **pre-commit hook'u** kurar ya da günceller. Bundan sonra commit'i kim atarsa atsın (Claude, editörün commit düğmesi ya da sen) git taramayı kendisi çalıştırır. Bulgu varsa veya tarama yapılamazsa commit durur.
+- `/safe-vibe:upload` her commit'ten önce projeye bir git **pre-commit hook'u** kurar ya da günceller. Bir projede ilk `/safe-vibe:upload`'dan sonra, commit'i kim atarsa atsın (Claude, editörün commit düğmesi ya da sen) git taramayı kendisi çalıştırır. Bulgu varsa veya tarama yapılamazsa commit durur.
 - Hook, projenin `.git/hooks` klasöründeki bir betik kopyasını kullanır; eklenti güncellense, kapatılsa ya da kaldırılsa da çalışmaya devam eder.
 - gitleaks bir kez, sabit sürümle (8.30.1) indirilir ve resmi checksum ile doğrulanır. Bulgular maskelenir, secret değeri asla ekrana yazılmaz.
-- Projede başka bir pre-commit hook'u ya da kendi hook klasörü (ör. husky) varsa hiçbir şey değiştirilmez; tarama her commit'ten önce elle çalıştırılır.
+- Projede başka bir pre-commit hook'u ya da kendi hook klasörü (ör. husky) varsa hiçbir şey değiştirilmez: `/safe-vibe:upload` kendi commit'lerinden önce elle tarar, başka yerden atılan commit'ler taranmaz.
+
+### Neleri değiştirir
+
+- **Projede:** `.git/hooks/pre-commit` ve `.git/hooks/safe-vibe-secret-scan.py` (hook); eksikse `README.md`, `PROGRESS.md`, `CHANGELOG.md`, `.gitignore`, `.gitattributes` (var olanlar korunur, sadece eklenir).
+- **GitHub'da, ilk yüklemede:** private repo açar, kısa açıklama ve konu etiketleri ekler, Dependabot güvenlik uyarılarını açar ve "Protect default branch" kuralını ekler. Bu kural ana branch'e doğrudan push'u, force push'u ve silmeyi her araç için engeller; değişiklikler PR ile girer, onay şartı yok, kendi PR'ını merge edebilirsin.
+- **Bilgisayarında:** gitleaks bir kez `~/.claude/tools/gitleaks-8.30.1` içine indirilir (safe-vibe-coding-kit ile ortak).
 - Hook'lar GitHub'a gitmez. Başka bilgisayarda ya da yeni bir klonda, ilk `/safe-vibe:upload` hook'u tekrar kurar.
 
 ### Yapmadıkları
