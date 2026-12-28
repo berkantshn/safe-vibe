@@ -13,7 +13,7 @@ Upload or update the "$ARGUMENTS" project on GitHub.
 - Reply in the language the user writes in.
 - The user is not a developer. Explain plainly. Use the real terms (commit, branch, merge, pull request, push) and define each one in one short sentence the first time it appears in this conversation; do not define it again.
 - Report results as short bullet points, not long logs. Say clearly when something fails; never continue silently.
-- These steps win over the user's general rules (CLAUDE.md) only where they are stricter: even if the general rules allow merging, deleting branches or changing the git identity without asking, this command still asks or leaves them alone. Where the general rules are stricter, follow them.
+- Keep this command's confirmations: ask before merging or deleting branches, and leave the git identity alone. If the user's own instructions (such as CLAUDE.md) say otherwise, point out the difference and ask the user which to follow.
 - Read `${CLAUDE_PLUGIN_ROOT}/skills/upload/rules.md` (rules) and `${CLAUDE_PLUGIN_ROOT}/skills/upload/templates.md` (templates) before you start, and follow them.
 
 In the commands below, `SCAN` means `python "${CLAUDE_PLUGIN_ROOT}/scripts/secret_scan.py"` (`python3` on macOS/Linux).
