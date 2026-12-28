@@ -4,6 +4,9 @@ Bu proje [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) formatını ta
 
 ## [Unreleased]
 
+### Değişenler
+- `/safe-vibe:upload` artık kendi adımlarının kullanıcının CLAUDE.md kurallarından üstün olduğunu söylemiyor. Merge ve branch silme öncesi onay soruları aynen duruyor; kullanıcının kuralları farklıysa komut farkı belirtip hangisine uyulacağını soruyor.
+
 ## [1.0.2] - 2026-12-17
 
 ### Eklenenler

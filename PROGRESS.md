@@ -1,5 +1,14 @@
 # İlerleme Notları
 
+### [2026-12-28 - DESKTOP-RONHK6V]
+- **Yapılanlar & Kararlar:**
+  - acvnace/awesome-vibe-coding-resources #473 iki istekle kapatıldı: upload komutu kullanıcı talimatlarından üstün olduğunu söylemesin, liste satırı kısalsın. Birincisi düzeltildi (branch `fix/upload-instruction-precedence`); onay soruları aynen duruyor.
+- **Son Commit:** 809d0c8 Merge pull request #5 from berkantshn/test/minimal-env
+- **Aktif Branch:** main
+- **Sıradaki İlk İş (Next Action):** Kısaltılmış satırla acvnace'e yeni PR; metin göndermeden önce kullanıcıya gösterilir. v1.0.3 sürümü için kullanıcıya sorulacak.
+- **Bilinen Sorunlar / Dikkat Edilmesi Gerekenler:**
+  - Komut metinlerine kullanıcının ya da Claude Code'un talimatlarından üstün olduğunu söyleyen cümle yazma.
+
 ### [2026-12-17 - DESKTOP-RONHK6V] (test ortamı)
 - **Yapılanlar & Kararlar:**
   - Dizin portalının "May use a credential from the user's machine" bulgusunun nedeni: test dosyası ortam değişkenlerinin tamamını kopyalıyordu (`os.environ`), betik de internetten gitleaks indiriyor; portal ikisini birlikte "kimlik bilgisi dışarı çıkabilir" sayıyor. Test artık yalnızca PATH ve (Windows'ta) SYSTEMROOT veriyor (branch `test/minimal-env`). Sürüm artırılmadı: eklentinin davranışı değişmedi.
