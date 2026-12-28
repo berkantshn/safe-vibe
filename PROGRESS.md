@@ -2,10 +2,11 @@
 
 ### [2026-12-28 - DESKTOP-RONHK6V]
 - **Yapılanlar & Kararlar:**
-  - acvnace/awesome-vibe-coding-resources #473 iki istekle kapatıldı: upload komutu kullanıcı talimatlarından üstün olduğunu söylemesin, liste satırı kısalsın. Birincisi düzeltildi (branch `fix/upload-instruction-precedence`); onay soruları aynen duruyor.
-- **Son Commit:** 809d0c8 Merge pull request #5 from berkantshn/test/minimal-env
+  - acvnace/awesome-vibe-coding-resources #473 iki istekle kapatıldı: upload komutu kullanıcı talimatlarından üstün olduğunu söylemesin, liste satırı kısalsın. Birincisi düzeltildi (branch `fix/upload-instruction-precedence`); onay soruları aynen duruyor (PR #6).
+  - Karar (kullanıcı): düzeltme v1.0.3 olarak yayınlandı (branch `chore/release-v1.0.3`), ardından acvnace'e kısaltılmış satırla yeni PR açılacak.
+- **Son Commit:** 0f81e6f Merge pull request #6 from berkantshn/fix/upload-instruction-precedence
 - **Aktif Branch:** main
-- **Sıradaki İlk İş (Next Action):** Kısaltılmış satırla acvnace'e yeni PR; metin göndermeden önce kullanıcıya gösterilir. v1.0.3 sürümü için kullanıcıya sorulacak.
+- **Sıradaki İlk İş (Next Action):** acvnace'e açılan yeni PR'ın sonucunu izle; bakımcı yazarsa cevap göndermeden önce kullanıcıya gösterilir.
 - **Bilinen Sorunlar / Dikkat Edilmesi Gerekenler:**
   - Komut metinlerine kullanıcının ya da Claude Code'un talimatlarından üstün olduğunu söyleyen cümle yazma.
 
